@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TransitPulse Hackathon Pitch Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* RESET & BASE STYLING */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: #0B0F19;
+            color: #E2E8F0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            padding: 40px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            align-items: center;
+        }
+
+        /* HARDWARE-INSPIRED SLIDE CONTAINERS (NO CORPORATE AI GRADIENTS) */
+        .slide {
+            width: 1280px;
+            height: 720px;
+            background-color: #0D111C;
+            border: 2px solid #1E293B;
+            position: relative;
+            overflow: hidden;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* HACKER-STYLE GRID BACKDROP */
+        .slide::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(30, 41, 59, 0.1) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(30, 41, 59, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .slide > * { position: relative; z-index: 2; }
+
+        /* HEADINGS & TYPOGRAPHY */
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        .slide-header {
+            font-size: 38px;
+            color: #F8FAFC;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .slide-header span {
+            font-size: 14px;
+            color: #00FF99;
+            background: rgba(0, 255, 153, 0.1);
+            padding: 4px 12px;
+            border: 1px solid rgba(0, 255, 153, 0.3);
+            border-radius: 4px;
+        }
+
+        p { font-size: 20px; line-height: 1.6; color: #94A3B8; }
+        .highlight { color: #00FF99; font-weight: 600; }
+        .warning-text { color: #FF4A4A; font-weight: 600; }
+
+        /* MAIN TITLE PAGE STYLING */
+        .title-slide-content {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .title-slide-content h1 {
+            font-size: 84px;
+            line-height: 1.05;
+            color: #FFF;
+        }
+
+        .title-slide-content p {
+            font-size: 24px;
+            max-width: 900px;
+            color: #94A3B8;
+        }
+
+        /* GRID LAYOUTS FOR CONTENT */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        /* TEXT CARDS (DEV-STYLE, NO AI FLUFF) */
+        .card {
+            background: #131926;
+            border-left: 4px solid #334155;
+            padding: 30px;
+            border-radius: 4px;
+        }
+
+        .card.active {
+            border-left-color: #00FF99;
+            background: #142025;
+        }
+
+        .card.danger {
+            border-left-color: #FF4A4A;
+            background: #20161A;
+        }
+
+        .card h3 {
+            font-size: 24px;
+            color: #F8FAFC;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 18px;
+        }
+
+        /* DECK FOOTER */
+        .slide-footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: #475569;
+            border-top: 1px solid #1E293B;
+            padding-top: 15px;
+        }
+
+        /* THE CONTRAST PANEL (FOR APP VS USSD) */
+        .contrast-box {
+            display: flex;
+            border: 1px solid #1E293B;
+            border-radius: 6px;
+            overflow: hidden;
+            height: 350px;
+        }
+        .contrast-panel {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .contrast-panel.left { background: #20161A; border-right: 1px solid #1E293B; }
+        .contrast-panel.right { background: #142025; }
+
+        .contrast-panel h3 { font-size: 32px; margin-bottom: 15px; }
+
+        ul { list-style: none; }
+        li { font-size: 18px; color: #94A3B8; margin-bottom: 10px; position: relative; padding-left: 20px; }
+        li::before { content: "▪"; position: absolute; left: 0; color: #00FF99; }
+        li.bad::before { color: #FF4A4A; }
+    </style>
+</head>
+<body>
+
+<div class="slide" id="slide-title">
+    <div class="title-slide-content">
+        <span style="font-size: 14px; color: #00FF99; background: rgba(0, 255, 153, 0.1); padding: 6px 16px; border: 1px solid #00FF99; border-radius: 4px; font-family: 'Space Grotesk'; font-weight: bold;">TOURISM & HOSPITALITY HACKATHON MVP</span>
+        <h1>TRANSITPULSE<br><span style="color: #00FF99;">SAFETY HUB</span></h1>
+        <p>The Interstate Tour and Charter Safety Hub. An offline, non-internet dependent emergency reporting and tracking network designed specifically to safeguard transit corridors across Northern Nigeria.</p>
+    </div>
+    <div class="slide-footer">
+        <div>TRACK: ECOSYSTEM SAFETY & SECURITY</div>
+        <div>SLIDE 01</div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-header">THE HOOK <span>02</span></div>
+    <div style="display: flex; flex-direction: column; justify-content: center; height: 100%; gap: 25px;">
+        <h2 style="font-size: 36px; line-height: 1.3; color: #FFF;">"The greatest barrier to Northern tourism isn’t a lack of beauty—<span class="warning-text">it is a crisis of confidence.</span>"</h2>
+        <p style="font-size: 22px; max-width: 1100px;">
+            Northern Nigeria holds some of Africa’s most breathtaking landscapes, from the peaks of Taraba to the heritage of Adamawa. But tour operators cannot scale, and domestic tourists are afraid to travel, because <span class="highlight">our highways are digital blind spots.</span>
+        </p>
+        <p style="font-size: 22px; max-width: 1100px;">
+            If a tourist charter bus breaks down or encounters a hazard between towns, internet data drops to zero, maps won't load, and help is miles away. We don't need a heavy smartphone app that requires 4G. <span class="highlight">We need a lifeline that works on any phone, anywhere.</span>
+        </p>
+    </div>
+    <div class="slide-footer">
+        <div>TRANSITPULSE SAFETY HUB</div>
+        <div>SLIDE 02</div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-header">THE PROBLEM STATEMENT <span>03</span></div>
+    <div class="grid-3">
+        <div class="card danger">
+            <h3>The Data Desert</h3>
+            <p>Interstate tourist routes in the North cross vast stretches with <span class="warning-text">zero internet data connectivity</span>. Apps completely freeze.</p>
+        </div>
+        <div class="card danger">
+            <h3>The Visibility Gap</h3>
+            <p>Tour operators in urban hubs like Abuja or Kano <span class="warning-text">lose complete visibility</span> of their vehicles the moment they hit rural highway corridors.</p>
+        </div>
+        <div class="card danger">
+            <h3>Cost of Silence</h3>
+            <p>A simple mechanical breakdown in a remote area quickly escalates into a <span class="warning-text">major security threat</span> because communication is completely cut off.</p>
+        </div>
+    </div>
+    <div class="slide-footer">
+        <div>REAL-WORLD STRUCTURAL PROBLEMS</div>
+        <div>SLIDE 03</div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-header">THE VALUE PROPOSITION <span>04</span></div>
+    <div style="display: flex; flex-direction: column; justify-content: center; height: 100%; gap: 30px;">
+        <h2 style="font-size: 44px; color: #00FF99;">BRIDGING FLEET COMMANDERS TO REMOTE ROADS</h2>
+        <p style="font-size: 24px; max-width: 1050px; color: #F8FAFC; line-height: 1.7;">
+            TransitPulse is a non-internet dependent safety, tracking, and localized transit ecosystem. By stripping away the need for internet data, we democratize tourist safety, providing a robust <span class="highlight">"Duty of Care"</span> infrastructure that makes the North walkable, drivable, and tourable again.
+        </p>
+    </div>
+    <div class="slide-footer">
+        <div>CORE BUSINESS LOGIC</div>
+        <div>SLIDE 04</div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-header">TELECOM API ARCHITECTURE (TECHNICAL PROOF) <span>05</span></div>
+    <div class="grid-3">
+        <div class="card active">
+            <h3 style="color: #00FF99;"><i class="fa-solid fa-phone"></i> USSD API</h3>
+            <p style="font-size: 16px; margin-bottom: 10px;" class="highlight">The Offline Panic Engine</p>
+            <p style="font-size: 15px; line-height: 1.5;">When a tourist bus hits a zero-data zone, the driver dials a lightweight code. Instantly trigger emergencies, pull up closest verified security checkpoints, or log mechanical faults on basic 2G signals.</p>
+        </div>
+        <div class="card active">
+            <h3 style="color: #00FF99;"><i class="fa-solid fa-comment-sms"></i> SMS API</h3>
+            <p style="font-size: 16px; margin-bottom: 10px;" class="highlight">Geo-Location Beacon</p>
+            <p style="font-size: 15px; line-height: 1.5;">Utilizing network tower cell data, users text keywords to a shortcode to receive instant text details on nearby emergency services, certified local mechanics, or approved rest stops.</p>
+        </div>
+        <div class="card active">
+            <h3 style="color: #00FF99;"><i class="fa-solid fa-headset"></i> VOICE & INSIGHTS</h3>
+            <p style="font-size: 16px; margin-bottom: 10px;" class="highlight">Automated Fleet Commander</p>
+            <p style="font-size: 15px; line-height: 1.5;">If an asset stops moving in a high-risk corridor, TransitPulse automatically uses Text-to-Speech to dial the driver. If they fail to answer or input a distress key, emergency rescue teams are dispatched.</p>
+        </div>
+    </div>
+    <div class="slide-footer">
+        <div>PRODUCTION-READY ECOSYSTEM INTEGRATION</div>
+        <div>SLIDE 05</div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-header">THE HARD CONTRAST <span>06</span></div>
+    <div class="contrast-box">
+        <div class="contrast-panel left">
+            <h3 class="warning-text">SMARTPHONE APPS</h3>
+            <ul>
+                <li class="bad">Require stable 3G/4G network data</li>
+                <li class="bad">Completely drop and crash on highways</li>
+                <li class="bad">Exclude analog/feature phone users</li>
+                <li class="bad">High battery drain due to constant GPS pings</li>
+            </ul>
+        </div>
+        <div class="contrast-panel right">
+            <h3 style="color: #00FF99;">TRANSITPULSE NETWORK</h3>
+            <ul>
+                <li>Runs entirely over 100% offline 2G GSM signals</li>
+                <li>Guaranteed connection on any rural highway corridor</li>
+                <li>Works perfectly on smartphone OR N10,000 torchlight phones</li>
+                <li>Zero data costs for the tourist or driver in emergency</li>
+            </ul>
+        </div>
+    </div>
+    <div class="slide-footer">
+        <div>INFRASTRUCTURE ADAPTATION OVER INNOVATION HYPERBOLE</div>
+        <div>SLIDE 06</div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-header">WHY THIS WINS  <span>07</span></div>
+    <div style="display: flex; flex-direction: column; justify-content: center; height: 100%; gap: 20px;">
+        <h2 style="font-size: 40px; color: #FFF; line-height: 1.2;">TRANSITPULSE DOES NOT TRY TO CHANGE THE INFRASTRUCTURE OF NIGERIA; <span style="color: #00FF99;">IT ADAPTS TO IT.</span></h2>
+        <p style="font-size: 22px; max-width: 1100px; margin-top: 10px;">
+            We are utilizing the absolute reliability of Africa's Talking telco APIs to solve the single biggest elephant in the room for Nigerian tourism: <span class="highlight">Safety.</span>
+        </p>
+        <p style="font-size: 22px; max-width: 1100px;">
+            We aren't just building an app. We are building the invisible safety net that will revive domestic tourism, protect travelers, and bring economic growth back to our corridors.
+        </p>
+    </div>
+    <div class="slide-footer">
+        <div>THANK YOU.</div>
+        <div>FINISH</div>
+    </div>
+</div>
+
+</body>
+</html>
